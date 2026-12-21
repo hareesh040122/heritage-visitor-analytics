@@ -105,3 +105,92 @@
     padding: 15px;
   }
 }
+
+
+/* Visitor Management */
+
+.visitor-section {
+  background: white;
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.visitor-section h2 {
+  color: #173b35;
+  margin-bottom: 20px;
+}
+
+.visitor-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.visitor-table th,
+.visitor-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.visitor-table th {
+  color: #173b35;
+  background: #f4f6f9;
+}
+
+.edit-button,
+.delete-button,
+.save-button,
+.cancel-button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.edit-button {
+  background: #e2f0eb;
+  color: #173b35;
+}
+
+.delete-button {
+  background: #ffe5e5;
+  color: #c62828;
+}
+
+.save-button {
+  background: #173b35;
+  color: white;
+}
+
+.cancel-button {
+  background: #eee;
+  color: #333;
+}
+
+.visitor-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.visitor-form input {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  flex: 1;
+  min-width: 150px;
+}
+
+@media (max-width: 768px) {
+  .visitor-section {
+    overflow-x: auto;
+  }
+
+  .visitor-table {
+    min-width: 600px;
+  }
+}
