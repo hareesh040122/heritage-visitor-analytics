@@ -41,4 +41,21 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// POST - Create a new gallery
+router.post('/', async (req, res) => {
+  try {
+    const gallery = await Gallery.create(req.body);
+
+    res.status(201).json({
+      message: 'Gallery created successfully',
+      gallery
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: 'Failed to create gallery',
+      error: error.message
+    });
+  }
+});
+
 module.exports = router;
