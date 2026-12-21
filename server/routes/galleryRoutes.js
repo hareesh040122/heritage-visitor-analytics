@@ -58,4 +58,33 @@ router.post('/', async (req, res) => {
   }
 });
 
+
+// PUT - Update an existing gallery
+router.put('/:id', async (req, res) => {
+  try {
+    const gallery = await Gallery.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+
+    if (!gallery) {
+      return res.status(404).json({
+        message: 'Gallery not found'
+      });
+    }
+
+    res.status(200).json({
+      message: 'Gallery updated successfully',
+      gallery
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: 'Failed to update gallery',
+      error: error.message
+    });
+  }
+});
+
+
 module.exports = router;

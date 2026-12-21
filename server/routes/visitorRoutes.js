@@ -58,4 +58,33 @@ router.post('/', async (req, res) => {
   }
 });
 
+
+// UPDATE visitor - PUT API
+router.put('/:id', async (req, res) => {
+  try {
+    const visitor = await Visitor.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+
+    if (!visitor) {
+      return res.status(404).json({
+        message: 'Visitor not found'
+      });
+    }
+
+    res.status(200).json({
+      message: 'Visitor updated successfully',
+      visitor
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: 'Failed to update visitor',
+      error: error.message
+    });
+  }
+});
+
+
 module.exports = router;
