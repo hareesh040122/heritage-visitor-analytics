@@ -64,4 +64,32 @@ router.post('/', async (req, res) => {
 });
 
 
+// PUT - Update an existing visit
+router.put('/:id', async (req, res) => {
+  try {
+    const visit = await Visit.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+
+    if (!visit) {
+      return res.status(404).json({
+        message: 'Visit not found'
+      });
+    }
+
+    res.status(200).json({
+      message: 'Visit updated successfully',
+      visit
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: 'Failed to update visit',
+      error: error.message
+    });
+  }
+});
+
+
 module.exports = router;
