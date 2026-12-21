@@ -46,14 +46,20 @@ router.get('/:id', async (req, res) => {
 });
 
 
- // POST - Create a new visit
+ 
+
+// POST - Create a new visit
 router.post('/', async (req, res) => {
   try {
     const visit = await Visit.create(req.body);
 
+    const populatedVisit = await Visit.findById(visit._id)
+      .populate('visitor')
+      .populate('gallery');
+
     res.status(201).json({
       message: 'Visit created successfully',
-      visit
+      visit: populatedVisit
     });
   } catch (error) {
     res.status(400).json({
