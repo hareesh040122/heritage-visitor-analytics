@@ -45,4 +45,23 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+
+ // POST - Create a new visit
+router.post('/', async (req, res) => {
+  try {
+    const visit = await Visit.create(req.body);
+
+    res.status(201).json({
+      message: 'Visit created successfully',
+      visit
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: 'Failed to create visit',
+      error: error.message
+    });
+  }
+});
+
+
 module.exports = router;
