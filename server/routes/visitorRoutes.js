@@ -1,9 +1,47 @@
+
 const express = require('express');
 const router = express.Router();
 
 const Visitor = require('../models/Visitor');
 
-// Create Visitor
+// GET all visitors
+router.get('/', async (req, res) => {
+  try {
+    const visitors = await Visitor.find();
+
+    res.status(200).json({
+      count: visitors.length,
+      visitors
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: 'Failed to fetch visitors',
+      error: error.message
+    });
+  }
+});
+
+// GET visitor by ID
+router.get('/:id', async (req, res) => {
+  try {
+    const visitor = await Visitor.findById(req.params.id);
+
+    if (!visitor) {
+      return res.status(404).json({
+        message: 'Visitor not found'
+      });
+    }
+
+    res.status(200).json(visitor);
+  } catch (error) {
+    res.status(400).json({
+      message: 'Invalid visitor ID',
+      error: error.message
+    });
+  }
+});
+
+// CREATE visitor
 router.post('/', async (req, res) => {
   try {
     const visitor = await Visitor.create(req.body);
@@ -15,20 +53,6 @@ router.post('/', async (req, res) => {
   } catch (error) {
     res.status(400).json({
       message: 'Failed to create visitor',
-      error: error.message
-    });
-  }
-});
-
-// Get All Visitors
-router.get('/', async (req, res) => {
-  try {
-    const visitors = await Visitor.find();
-
-    res.status(200).json(visitors);
-  } catch (error) {
-    res.status(500).json({
-      message: 'Failed to fetch visitors',
       error: error.message
     });
   }
