@@ -2,6 +2,7 @@
 import Sidebar from './Sidebar'
 import Header from './Header'
 import StatCard from './StatCard'
+import VisitorManagement from './VisitorManagement'
 
 function Dashboard() {
   return (
@@ -30,6 +31,7 @@ function Dashboard() {
             description="Average visitor time"
           />
         </section>
+        <VisitorManagement />
       </main>
     </div>
   )
