@@ -9,16 +9,20 @@ const galleryRoutes = require('./routes/galleryRoutes');
 const visitRoutes = require('./routes/visitRoutes');
 const authRoutes = require('./routes/authRoutes');
 const protect = require('./middleware/authMiddleware');
+const passport = require('./config/passport');
+const googleAuthRoutes = require('./routes/googleAuthRoutes');
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(passport.initialize());
 app.use('/api/visitors', visitorRoutes);
 app.use('/api/galleries', galleryRoutes);
 app.use('/api/visits', visitRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/auth', googleAuthRoutes);
 
 // Test API
 app.get('/', (req, res) => {
