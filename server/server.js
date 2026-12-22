@@ -8,6 +8,7 @@ const visitorRoutes = require('./routes/visitorRoutes');
 const galleryRoutes = require('./routes/galleryRoutes');
 const visitRoutes = require('./routes/visitRoutes');
 const authRoutes = require('./routes/authRoutes');
+const protect = require('./middleware/authMiddleware');
 
 const app = express();
 
@@ -22,6 +23,13 @@ app.use('/api/auth', authRoutes);
 // Test API
 app.get('/', (req, res) => {
   res.send('Heritage Visitor Analytics API is running');
+});
+
+app.get('/api/protected', protect, (req, res) => {
+  res.status(200).json({
+    message: 'You accessed a protected route successfully',
+    userId: req.user.userId
+  });
 });
 
 // Connect to MongoDB and start server
