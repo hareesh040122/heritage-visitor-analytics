@@ -1,0 +1,16 @@
+info:
+  name: Get Visitor By ID
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://localhost:5000/api/visitors/6b2941e6b4ab7d08b4013fa3
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
