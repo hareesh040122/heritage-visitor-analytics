@@ -18,6 +18,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(passport.initialize());
+app.use('/uploads', express.static('uploads'));
 app.use('/api/visitors', visitorRoutes);
 app.use('/api/galleries', galleryRoutes);
 app.use('/api/visits', visitRoutes);

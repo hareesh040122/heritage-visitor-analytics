@@ -1,8 +1,8 @@
-
 const express = require('express');
 const router = express.Router();
 
 const Gallery = require('../models/Gallery');
+const upload = require('../config/upload');
 
 // GET all galleries
 router.get('/', async (req, res) => {
@@ -58,6 +58,38 @@ router.post('/', async (req, res) => {
   }
 });
 
+// POST - Upload gallery image
+router.post('/:id/upload', upload.single('image'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        message: 'Please select an image to upload'
+      });
+    }
+
+    const gallery = await Gallery.findByIdAndUpdate(
+      req.params.id,
+      { image: `/uploads/${req.file.filename}` },
+      { new: true, runValidators: true }
+    );
+
+    if (!gallery) {
+      return res.status(404).json({
+        message: 'Gallery not found'
+      });
+    }
+
+    res.status(200).json({
+      message: 'Image uploaded successfully',
+      gallery
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: 'Image upload failed',
+      error: error.message
+    });
+  }
+});
 
 // PUT - Update an existing gallery
 router.put('/:id', async (req, res) => {
@@ -85,6 +117,5 @@ router.put('/:id', async (req, res) => {
     });
   }
 });
-
 
 module.exports = router;
