@@ -1,0 +1,24 @@
+info:
+  name: Update Visitor
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:5000/api/visitors/6b2b4e9aa864b247904e1b34
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Updated Bruno Visitor",
+        "email": "updatedbruno@example.com",
+        "phone": "9876543210"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

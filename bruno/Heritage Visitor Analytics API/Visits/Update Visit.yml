@@ -1,0 +1,23 @@
+info:
+  name: Update Visit
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:5000/api/visits/6b2b52457e874072766bc291
+  body:
+    type: json
+    data: |-
+      {
+        "entryTime": "2026-12-23T10:00:00.000Z",
+        "exitTime": "2026-12-23T11:30:00.000Z"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
