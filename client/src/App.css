@@ -194,3 +194,49 @@
     min-width: 600px;
   }
 }
+
+.upload-container {
+  max-width: 550px;
+  margin: 60px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.upload-container h2 {
+  text-align: center;
+  color: #173b35;
+  margin-bottom: 25px;
+}
+
+.upload-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upload-container label {
+  font-weight: 600;
+  color: #333;
+}
+
+.upload-container input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.upload-container button {
+  padding: 12px;
+  background: #173b35;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.upload-container button:hover {
+  background: #24594f;
+}

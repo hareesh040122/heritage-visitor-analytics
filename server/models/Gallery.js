@@ -1,4 +1,3 @@
-
 const mongoose = require('mongoose');
 
 const gallerySchema = new mongoose.Schema({
@@ -18,6 +17,11 @@ const gallerySchema = new mongoose.Schema({
     type: String,
     required: true,
     trim: true
+  },
+
+  image: {
+    type: String,
+    default: ''
   }
 }, {
   timestamps: true
