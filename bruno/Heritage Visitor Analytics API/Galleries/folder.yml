@@ -1,0 +1,7 @@
+info:
+  name: Galleries
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

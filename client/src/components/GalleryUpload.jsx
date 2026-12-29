@@ -18,7 +18,7 @@ function GalleryUpload() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/galleries/${galleryId}/upload`,
+        `https://heritage-visitor-analytics.onrender.com/api/galleries/${galleryId}/upload`,
         {
           method: 'POST',
           body: formData

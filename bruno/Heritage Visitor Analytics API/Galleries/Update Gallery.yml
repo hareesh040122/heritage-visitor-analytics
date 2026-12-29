@@ -1,0 +1,24 @@
+info:
+  name: Update Gallery
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:5000/api/galleries/6b2b50ae7e874072766bc290
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Updated Bruno Heritage Gallery",
+        "description": "Updated gallery using Bruno",
+        "location": "Third Floor"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

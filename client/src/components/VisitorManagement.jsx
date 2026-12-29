@@ -12,7 +12,7 @@ function VisitorManagement() {
   // Fetch visitors from backend
   const fetchVisitors = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/visitors');
+      const response = await fetch('https://heritage-visitor-analytics.onrender.com/api/visitors');
       const data = await response.json();
 
       if (!response.ok) {
@@ -42,7 +42,7 @@ function VisitorManagement() {
   const handleUpdate = async (id) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/visitors/${id}`,
+        `https://heritage-visitor-analytics.onrender.com/api/visitors/${id}`,
         {
           method: 'PUT',
           headers: {
@@ -76,7 +76,7 @@ function VisitorManagement() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/visitors/${id}`,
+        `https://heritage-visitor-analytics.onrender.com/api/visitors/${id}`,
         {
           method: 'DELETE'
         }
