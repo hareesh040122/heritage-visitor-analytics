@@ -9,6 +9,7 @@ const galleryRoutes = require('./routes/galleryRoutes');
 const visitRoutes = require('./routes/visitRoutes');
 const authRoutes = require('./routes/authRoutes');
 const googleAuthRoutes = require('./routes/googleAuthRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 
 const protect = require('./middleware/authMiddleware');
 const passport = require('./config/passport');
@@ -26,6 +27,7 @@ app.use('/api/galleries', galleryRoutes);
 app.use('/api/visits', visitRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/auth', googleAuthRoutes);
+app.use('/api/ai', aiRoutes);
 
 app.get('/', (req, res) => {
   res.send('Heritage Visitor Analytics API is running');
