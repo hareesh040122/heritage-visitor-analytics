@@ -118,4 +118,54 @@ router.put('/:id', async (req, res) => {
   }
 });
 
+// DELETE - Delete a gallery safely
+router.delete('/:id', async (req, res) => {
+  try {
+    const mongoose = require('mongoose');
+
+    // Validate gallery ID
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        message: 'Invalid gallery ID'
+      });
+    }
+
+    // Find gallery
+    const gallery = await Gallery.findById(req.params.id);
+
+    if (!gallery) {
+      return res.status(404).json({
+        message: 'Gallery not found'
+      });
+    }
+
+    // Check whether visits exist
+    const Visit = require('../models/Visit');
+
+    const existingVisits = await Visit.findOne({
+      gallery: req.params.id
+    });
+
+    if (existingVisits) {
+      return res.status(400).json({
+        message: 'Cannot delete this gallery because visit records exist'
+      });
+    }
+
+    // Delete gallery
+    await Gallery.findByIdAndDelete(req.params.id);
+
+    return res.status(200).json({
+      message: 'Gallery deleted successfully'
+    });
+
+  } catch (error) {
+    console.error('Gallery Delete Error:', error.message);
+
+    return res.status(500).json({
+      message: 'Failed to delete gallery'
+    });
+  }
+});
+
 module.exports = router;
